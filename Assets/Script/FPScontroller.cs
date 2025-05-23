@@ -20,13 +20,12 @@ public class FPScontroller : MonoBehaviour
     public float crouchingHeight = 1.0f;
     public float standingHeight = 2.0f;
 
-    public Slider staminaBar; // UI Slider for stamina
+    public Slider staminaBar;
     public float maxStamina = 5f; 
     public float staminaDrainRate = 1f; 
     public float staminaRegenRate = 0.5f;
     private float currentStamina;
-    public bool isSprintingAllowed = true; // Prevents sprinting if stamina is empty
-
+    public bool isSprintingAllowed = true; 
     CharacterController characterController;
     Vector3 moveDirection = Vector3.zero;
     float rotationX = 0;
@@ -46,7 +45,7 @@ public class FPScontroller : MonoBehaviour
 
         lookSpeed = PlayerPrefs.GetFloat("MouseSensitivity", 1.0f);
 
-        // Initialize Stamina
+       
         currentStamina = maxStamina;
         staminaBar.maxValue = maxStamina;
         staminaBar.value = currentStamina;
@@ -59,30 +58,30 @@ public class FPScontroller : MonoBehaviour
 
         bool isRunning = Input.GetKey(KeyCode.LeftShift) && isSprintingAllowed;
         
-        // Handle stamina
+        
         if (isRunning && canMove && !isCrouching)
         {
             currentStamina -= staminaDrainRate * Time.deltaTime;
             if (currentStamina <= 0)
             {
                 currentStamina = 0;
-                isSprintingAllowed = false; // Disable sprinting when stamina is empty
+                isSprintingAllowed = false; 
             }
         }
         else
         {
-            // Regenerate stamina when not sprinting
+            
             currentStamina += staminaRegenRate * Time.deltaTime;
             if (currentStamina > maxStamina)
                 currentStamina = maxStamina;
 
-            if (currentStamina >= 1f) // Allow sprinting again if stamina is enough
+            if (currentStamina >= 1f) 
                 isSprintingAllowed = true;
         }
 
-        staminaBar.value = currentStamina; // Update UI
+        staminaBar.value = currentStamina; 
 
-        // Movement logic
+      
         float curSpeedX = canMove ? (isCrouching ? crouchingSpeed : (isRunning ? runningSpeed : walkingSpeed)) * Input.GetAxis("Vertical") : 0;
         float curSpeedY = canMove ? (isCrouching ? crouchingSpeed : (isRunning ? runningSpeed : walkingSpeed)) * Input.GetAxis("Horizontal") : 0;
         float movementDirectionY = moveDirection.y;
@@ -112,7 +111,7 @@ public class FPScontroller : MonoBehaviour
             transform.rotation *= Quaternion.Euler(0, Input.GetAxis("Mouse X") * lookSpeed, 0);
         }
 
-        // Crouch logic
+       
         if (Input.GetKeyDown(KeyCode.C) && player.activeSelf == true)
         {
             isCrouching = !isCrouching;
